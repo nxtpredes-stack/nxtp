@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Base title="Blog de ahorro | Mega ofertas 24/7" description="Guías de compra y consejos para comparar precios online.">
+  <section class="wrap section">
+    <h1>Guías de compra</h1>
+    <div class="cards">
+      {posts.map(({id, data}) => (
+        <article class="card">
+          <p class="category">{data.category}</p>
+          <h2><a href={`/blog/${id}/`}>{data.title} ↗</a></h2>
+          <p>{data.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
